@@ -21,6 +21,13 @@
 
             <a href="/items/new" class="btn btn-primary">Report an Item</a>
             <a href="/listing" class="btn btn-primary">View All Items</a>
+            <% if (user) { %>
+    <form action="/users/logout" method="POST" class="d-inline">
+        <button type="submit" class="btn btn-danger">Logout</button>
+    </form>
+<% } else { %>
+    <a href="/users/login" class="btn btn-primary">Login</a>
+<% } %>
         </div>
 
         <div class="mt-5">
