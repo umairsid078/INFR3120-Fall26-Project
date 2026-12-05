@@ -13,12 +13,17 @@ var itemSchema = new mongoose.Schema({
   category:    { type: String, required: true },
   location:    { type: String, required: true, trim: true },
   date:        { type: String, required: true },
-  description: { type: String, required: true, trim: true }
+  description: { type: String, required: true, trim: true },
+
+  // Stores the username of the person who reported the item
+  owner: { type: String, required: true }
+  
 });
 
 
 // 'item' is the model name used throughout the application
 // itemSchema defines the structure of each item
 // 'Lost_and_Found' is the MongoDB collection where items are stored
+
 
 module.exports = mongoose.model('item', itemSchema, 'Lost_and_Found');
