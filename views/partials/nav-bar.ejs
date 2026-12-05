@@ -1,0 +1,37 @@
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+
+        <!-- LEFT SIDE: logo and site name -->
+        <a class="navbar-brand d-flex align-items-center" href="/">
+            <img src="/images/logo.png" alt="Campus Finds logo" height="32" class="me-2">
+            Campus Finds
+        </a>
+
+        <!-- RIGHT SIDE: all the buttons, d-flex puts them in a row, gap-2 adds small space between them -->
+        <div class="d-flex align-items-center gap-2">
+            <% if (user) { %>
+                <!-- USER IS LOGGED IN -->
+
+                
+
+                <!-- Logout must be a form (POST) so nobody can log you out by just clicking a link -->
+                <form method="POST" action="/users/logout" class="d-flex align-items-center gap-2 mb-0">
+                    <!-- Shows the name of the person who is logged in -->
+                    <span class="navbar-text text-light">Hi, <%= user %></span>
+                    <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                </form>
+
+            <% } else { %>
+                <!-- USER IS LOGGED OUT -->
+                <a class="btn btn-outline-light btn-sm" href="/users/login">Login</a>
+            <% } %>
+
+            <a class="btn btn-outline-light btn-sm" href="/">Home</a>
+            <a class="btn btn-outline-light btn-sm" href="/listing">View All Items</a>
+            <a class="btn btn-outline-light btn-sm" href="/items/new">Report an Item</a>
+
+            
+
+        </div>
+    </div>
+</nav>
