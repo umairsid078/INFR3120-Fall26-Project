@@ -24,7 +24,7 @@ router.get('/', async function(req, res, next) {
 
 /* Show the Report an Item page. */
 router.get('/items/new', requireLogin, function(req, res) {
-    res.render('new-item');
+    res.render('new-item', { title: 'Report an Item' });
 });
 
 
