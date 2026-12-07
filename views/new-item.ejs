@@ -1,56 +1,75 @@
 <%- include ./partials/header.ejs %>
 
 <body>
-    <main class="container mt-5">
-        <h1>Report an Item</h1>
-        <p>Fill out the form to report a lost or found item.</p>
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-10 col-lg-8">
 
-        <form action="/items" method="POST">
+                <h1 class="mb-1">Report an Item</h1>
+                <p class="text-muted mb-4">Fill out the form to report a lost or found item.</p>
 
-            <div class="mb-3">
-                <label for="itemName" class="form-label">Item Name</label>
-                <input type="text" class="form-control" id="itemName" name="itemName" required>
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+
+                        <form action="/items" method="POST">
+
+                            <div class="mb-3">
+                                <label for="itemName" class="form-label fw-semibold">Item Name</label>
+                                <input type="text" class="form-control" id="itemName" name="itemName"
+                                       placeholder="e.g. Blue water bottle" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="type" class="form-label fw-semibold">Type</label>
+                                    <select class="form-select" id="type" name="type" required>
+                                        <option value="">Select Type</option>
+                                        <option value="Lost">Lost</option>
+                                        <option value="Found">Found</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="category" class="form-label fw-semibold">Category</label>
+                                    <select class="form-select" id="category" name="category" required>
+                                        <option value="">Select Category</option>
+                                        <option value="Electronics">Electronics</option>
+                                        <option value="Clothing">Clothing</option>
+                                        <option value="Accessories">Accessories</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="location" class="form-label fw-semibold">Location</label>
+                                    <input type="text" class="form-control" id="location" name="location"
+                                           placeholder="e.g. Library, 2nd floor" required>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="date" class="form-label fw-semibold">Date</label>
+                                    <input type="date" class="form-control" id="date" name="date" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="description" class="form-label fw-semibold">Description</label>
+                                <textarea class="form-control" id="description" name="description" rows="4"
+                                          placeholder="Colour, brand, anything that helps identify it" required></textarea>
+                            </div>
+
+                            <div class="d-gap-2">
+                                <button type="submit" class="btn btn-primary px-4">Submit Report</button>
+                                <a href="/" class="btn btn-outline-secondary">Cancel</a>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
             </div>
-
-            <div class="mb-3">
-                <label for="type" class="form-label">Type</label>
-                <select class="form-select" id="type" name="type" required>
-                    <option value="">Select Type</option>
-                    <option value="Lost">Lost</option>
-                    <option value="Found">Found</option>
-                </select>
-            </div>
-
-            <div class="mb-3">
-                <label for="category" class="form-label">Category</label>
-                <select class="form-select" id="category" name="category" required>
-                    <option value="">Select Category</option>
-                    <option value="Electronics">Electronics</option>
-                    <option value="Clothing">Clothing</option>
-                    <option value="Accessories">Accessories</option>
-                    <option value="Other">Other</option>
-                </select>
-            </div>
-
-            <div class="mb-3">
-                <label for="location" class="form-label">Location</label>
-                <input type="text" class="form-control" id="location" name="location" required>
-            </div>
-
-            <div class="mb-3">
-                <label for="date" class="form-label">Date</label>
-                <input type="date" class="form-control" id="date" name="date" required>
-            </div>
-
-            <div class="mb-3">
-                <label for="description" class="form-label">Description</label>
-                <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary">Submit Report</button>
-            <a href="/" class="btn btn-secondary">Back to Home</a>
-
-        </form>
+        </div>
     </main>
 </body>
 </html>
